@@ -1,0 +1,18 @@
+name: 五行棋 · 每6小时线上巡检
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 短链与线上入口巡检
+        run: python scripts/wxq_check.py --mode health
